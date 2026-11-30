@@ -1,5 +1,5 @@
 <p align="center">
-  <img src="frontend/logo-banner.svg" width="100%" alt="AshaVani — Voice-First Maternal Triage Copilot" />
+  <img src="frontend/logo.svg" width="100%" alt="AshaVani — Voice-First Maternal Triage Copilot" />
 </p>
 
 # AshaVani — Voice-First Patient Logging & Maternal Triage Copilot
