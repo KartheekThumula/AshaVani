@@ -68,6 +68,12 @@ When `CLOUD_AI_API_KEY` is not set, the top status banner displays:
 
 ---
 
+## System Architecture
+
+<p align="center">
+  <img src="frontend/architecture.png" width="100%" alt="AshaVani System Architecture" />
+</p>
+
 ## Code Architecture
 
 ### Repository Structure
