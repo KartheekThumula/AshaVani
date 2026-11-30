@@ -1,6 +1,10 @@
+<p align="center">
+  <img src="frontend/logo-banner.svg" width="100%" alt="AshaVani — Voice-First Maternal Triage Copilot" />
+</p>
+
 # AshaVani — Voice-First Patient Logging & Maternal Triage Copilot
 
-<img src="frontend/logo.svg" width="80" alt="AshaVani Logo" />
+<!-- <img src="frontend/logo.svg" width="80" alt="AshaVani Logo" /> -->
 
 AshaVani is a mobile-first, voice-driven clinical logging and maternal triage prototype built for India's 1M+ rural ASHA (Accredited Social Health Activist) workers. It converts natural spoken **Hindi, Telugu, Hinglish, Tenglish, and Indian-English** home-visit updates into structured patient records, runs deterministic preeclampsia risk triage, reads back urgent warnings aloud, and logs PHC nurse referral alerts.
 
