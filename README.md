@@ -1,14 +1,20 @@
 <p align="center">
-  <img src="frontend/logo.svg" width="100%" alt="AshaVani — Voice-First Maternal Triage Copilot" />
+  <img src="frontend/logo-banner.svg" width="100%" alt="AshaVani — Voice-First Maternal Triage Copilot" />
 </p>
 
 # AshaVani — Voice-First Patient Logging & Maternal Triage Copilot
 
-<!-- <img src="frontend/logo.svg" width="80" alt="AshaVani Logo" /> -->
-
 AshaVani is a mobile-first, voice-driven clinical logging and maternal triage prototype built for India's 1M+ rural ASHA (Accredited Social Health Activist) workers. It converts natural spoken **Hindi, Telugu, Hinglish, Tenglish, and Indian-English** home-visit updates into structured patient records, runs deterministic preeclampsia risk triage, reads back urgent warnings aloud, and logs PHC nurse referral alerts.
 
 **Zero API keys required:** AshaVani boots out of the box with its built-in **Offline Clinical Engine**, SQLite database, and 3 pre-seeded maternal records.
+
+---
+
+## System Architecture
+
+<p align="center">
+  <img src="frontend/architecture.png" width="100%" alt="AshaVani System Architecture" />
+</p>
 
 ---
 
@@ -20,7 +26,7 @@ Make sure Docker Desktop is running, then run:
 docker compose up --build
 ```
 
-Open **http://localhost:8000** in **Microsoft Edge** (recommended for built-in Hindi & Telugu neural voices) or **Google Chrome**.
+> **Recommended Browser:** Open **[http://localhost:8000](http://localhost:8000)** in **Microsoft Edge** for better use—Edge includes built-in natural **Hindi (`hi-IN`)** and **Telugu (`te-IN`)** neural voices for spoken clinical readback alongside smooth microphone capture. *(Google Chrome also works with automatic Indian-English voice fallback.)*
 
 To stop the container:
 
@@ -50,7 +56,7 @@ pip install -r requirements.txt
 uvicorn backend.main:app --reload --port 8000
 ```
 
-Open **http://localhost:8000** in your browser.
+Open **[http://localhost:8000](http://localhost:8000)** in **Microsoft Edge** for the best bilingual voice and TTS experience.
 
 ---
 
@@ -67,12 +73,6 @@ When `CLOUD_AI_API_KEY` is not set, the top status banner displays:
 `Cloud AI key not set — running Offline Clinical Engine (zero-key mode).`
 
 ---
-
-## System Architecture
-
-<p align="center">
-  <img src="frontend/architecture.png" width="100%" alt="AshaVani System Architecture" />
-</p>
 
 ## Code Architecture
 
@@ -96,7 +96,10 @@ AshaVani/
 └── frontend/
     ├── index.html           # Mobile-first 3-tab shell (Record | Patients | Alerts)
     ├── styles.css           # High-contrast, single-hand mobile UI styling
-    └── app.js               # Web Speech STT/TTS, continuous capture, 7s follow-up loop, UI state
+    ├── app.js               # Web Speech STT/TTS, continuous capture, 7s follow-up loop, UI state
+    ├── logo.svg             # Square app icon
+    ├── logo-banner.svg      # Horizontal brand banner
+    └── architecture.png     # System architecture diagram
 ```
 
 ### Module Responsibilities
