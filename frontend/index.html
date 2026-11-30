@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0" />
+  <title>AshaVani — Voice-First Rural Health Copilot</title>
+  <link rel="stylesheet" href="/static/styles.css" />
+</head>
+<body>
+  <div class="desktop-backdrop">
+    <div class="phone-shell">
+      <!-- Top Header -->
+      <header class="app-header">
+        <div class="brand">
+          <div class="brand-logo" aria-hidden="true">🩺</div>
+          <div>
+            <h1>AshaVani</h1>
+            <p class="brand-sub">ASHA Voice Triage Copilot</p>
+          </div>
+        </div>
+        <div class="lang-toggle" role="group" aria-label="Language toggle">
+          <button id="langHiBtn" class="lang-btn active" data-lang="hi-IN">हिंदी</button>
+          <button id="langTeBtn" class="lang-btn" data-lang="te-IN">తెలుగు</button>
+        </div>
+      </header>
+
+      <!-- Zero-Key Engine Status Strip -->
+      <div id="engineStatusStrip" class="engine-strip">
+        <span class="status-dot"></span>
+        <span id="engineStatusText">Checking engine status...</span>
+      </div>
+
+      <!-- Main Scrollable Content -->
+      <main class="app-main">
+        <!-- TAB 1: RECORD -->
+        <section id="tab-record" class="tab-panel active">
+          <!-- Mic Hero -->
+          <div class="mic-stage">
+            <div id="micStatusLabel" class="mic-status">
+              Tap mic &amp; speak patient update in Hindi or Telugu
+            </div>
+            <button id="micButton" class="mic-btn" aria-label="Tap to Speak">
+              <span class="mic-ring"></span>
+              <span class="mic-icon">🎙️</span>
+              <span id="micBtnText" class="mic-btn-label">Tap to Speak</span>
+            </button>
+            <div id="countdownBadge" class="countdown-badge hidden">
+              Listening for reply... <span id="countdownNum">6</span>s
+            </div>
+          </div>
+
+          <!-- Live Transcript Strip -->
+          <div class="card transcript-card">
+            <div class="card-header-row">
+              <span class="eyebrow">Live Voice Transcript</span>
+              <button id="clearBtn" class="text-btn hidden">Reset</button>
+            </div>
+            <p id="transcriptText" class="transcript-body muted">
+              Example: "Sunita Devi, Ward 4, saatva mahina, weight 54 kilo, pairon mein sujan hai, BP 145 by 95, iron ki goli de di"
+            </p>
+            <!-- Fallback voice-text input for browsers without Web Speech -->
+            <form id="manualInputForm" class="fallback-form">
+              <input
+                id="manualInput"
+                type="text"
+                placeholder="Or type/paste spoken Hindi, Telugu, or reply..."
+                autocomplete="off"
+              />
+              <button type="submit" class="send-mini-btn">Send</button>
+            </form>
+          </div>
+
+          <!-- Spoken Readback Box -->
+          <div id="readbackCard" class="card readback-card hidden">
+            <div class="card-header-row">
+              <span class="eyebrow">AshaVani Readback</span>
+              <button id="replayTtsBtn" class="pill-btn">🔊 Replay</button>
+            </div>
+            <p id="spokenText" class="spoken-native"></p>
+            <p id="subtitleText" class="spoken-subtitle"></p>
+          </div>
+
+          <!-- Structured Visit Card -->
+          <div id="visitCard" class="card visit-card hidden">
+            <div id="riskBanner" class="risk-banner green">
+              <span id="riskBadge" class="risk-pill">NORMAL</span>
+              <span id="riskTitle" class="risk-title">Routine Care</span>
+            </div>
+
+            <div class="visit-grid">
+              <div class="field-box" id="field-patient">
+                <label>Patient Name</label>
+                <div id="valPatientName" class="field-val">—</div>
+              </div>
+              <div class="field-box" id="field-ward">
+                <label>Ward</label>
+                <div id="valWard" class="field-val">—</div>
+              </div>
+              <div class="field-box" id="field-month">
+                <label>Pregnancy Month</label>
+                <div id="valMonth" class="field-val">—</div>
+              </div>
+              <div class="field-box" id="field-weight">
+                <label>Weight (kg)</label>
+                <div id="valWeight" class="field-val">—</div>
+              </div>
+              <div class="field-box full-span" id="field-bp">
+                <label>BP (Systolic / Diastolic)</label>
+                <div id="valBp" class="field-val">—</div>
+                <div id="bpErrorHint" class="field-error-hint hidden"></div>
+              </div>
+              <div class="field-box full-span" id="field-symptoms">
+                <label>Symptoms</label>
+                <div id="valSymptoms" class="field-val">None reported</div>
+              </div>
+              <div class="field-box full-span" id="field-medicines">
+                <label>Medicines Given</label>
+                <div id="valMedicines" class="field-val">None recorded</div>
+              </div>
+            </div>
+
+            <div id="riskReasonList" class="reason-box"></div>
+
+            <!-- Action Controls (Voice OR 1-tap backup) -->
+            <div id="visitActions" class="action-row">
+              <button id="voiceReplyBtn" class="btn-secondary">🎙️ Speak Reply / Fix</button>
+              <button id="confirmSaveBtn" class="btn-primary">Confirm &amp; Save</button>
+            </div>
+          </div>
+
+          <!-- Collapsible Demo Scenarios Bar -->
+          <details class="demo-drawer" open>
+            <summary>🧪 Demo Scenarios (1-Tap Simulated Voice)</summary>
+            <div class="demo-grid">
+              <button class="demo-btn green-tint" data-scenario="normal">
+                1. Normal Visit
+              </button>
+              <button class="demo-btn red-tint" data-scenario="high_risk">
+                2. High-Risk Preeclampsia
+              </button>
+              <button class="demo-btn orange-tint" data-scenario="garbled_bp">
+                3. Noisy / Garbled BP
+              </button>
+              <button class="demo-btn yellow-tint" data-scenario="noise">
+                4. Village Noise Error
+              </button>
+              <button class="demo-btn neutral-tint" data-scenario="new_patient">
+                5. Unknown Patient
+              </button>
+              <button id="demoFixBtn" class="demo-btn blue-tint hidden" data-scenario="fix_bp">
+                ↳ Fix BP: "Nahi, 125/85"
+              </button>
+            </div>
+          </details>
+        </section>
+
+        <!-- TAB 2: PATIENTS -->
+        <section id="tab-patients" class="tab-panel">
+          <div class="section-head">
+            <h2>Registered Mothers</h2>
+            <span id="patientCountPill" class="count-pill">3</span>
+          </div>
+          <div id="patientsList" class="stack-list"></div>
+        </section>
+
+        <!-- TAB 3: ALERTS -->
+        <section id="tab-alerts" class="tab-panel">
+          <div class="section-head">
+            <h2>PHC Nurse Referrals &amp; Reminders</h2>
+            <span id="alertCountPill" class="count-pill">0</span>
+          </div>
+          <div id="alertsList" class="stack-list"></div>
+        </section>
+      </main>
+
+      <!-- Bottom Navigation -->
+      <nav class="bottom-nav" aria-label="Main navigation">
+        <button class="nav-btn active" data-tab="record">
+          <span class="nav-icon">🎙️</span>
+          <span>Record</span>
+        </button>
+        <button class="nav-btn" data-tab="patients">
+          <span class="nav-icon">👩🏽‍🍼</span>
+          <span>Patients</span>
+        </button>
+        <button class="nav-btn" data-tab="alerts">
+          <span class="nav-icon">🚨</span>
+          <span>Alerts <strong id="navAlertBadge" class="nav-badge hidden">0</strong></span>
+        </button>
+      </nav>
+    </div>
+  </div>
+
+  <script src="/static/app.js"></script>
+</body>
+</html>

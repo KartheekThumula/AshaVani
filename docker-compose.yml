@@ -1,0 +1,16 @@
+services:
+  ashavani:
+    build: .
+    container_name: ashavani-app
+    ports:
+      - "8000:8000"
+    environment:
+      - ASHAVANI_DB_PATH=/app/data/ashavani.db
+      - CLOUD_AI_API_KEY=${CLOUD_AI_API_KEY:-}
+      - CLOUD_AI_PROVIDER=${CLOUD_AI_PROVIDER:-sarvam}
+    volumes:
+      - ashavani_data:/app/data
+    restart: unless-stopped
+
+volumes:
+  ashavani_data:
